@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HACKER TERMINAL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        .terminal {
+            padding: 20px;
+            height: 100vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .header {
+            color: #ff0040;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff0040;
+        }
+        
+        .line {
+            margin-bottom: 2px;
+            animation: fadeIn 0.1s ease-in;
+        }
+        
+        .cursor {
+            background: #00ff41;
+            animation: blink 1s infinite;
+            padding: 0 2px;
+        }
+        
+        .prompt {
+            color: #ffff00;
+        }
+        
+        .warning {
+            color: #ff8800;
+        }
+        
+        .success {
+            color: #00ffaa;
+        }
+        
+        .error {
+            color: #ff4444;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.1;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    <div class="terminal" id="terminal">
+        <div class="header">
+            ░░░ SECURE TERMINAL ACCESS ░░░<br>
+            ████ AUTHORIZED PERSONNEL ONLY ████
+        </div>
+        <div class="line prompt">root@mainframe:~$ <span class="cursor">█</span></div>
+    </div>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        let lineCount = 0;
+        
+        const codeSnippets = [
+            "function initializeSecurityProtocol() {",
+            "    const encrypted = CryptoJS.AES.encrypt(data, secretKey);",
+            "    return validateAccess(encrypted.toString());",
+            "}",
+            "",
+            "SELECT * FROM users WHERE access_level = 'admin';",
+            "UPDATE security_logs SET status = 'BREACH_DETECTED';",
+            "",
+            "import numpy as np",
+            "from cryptography.fernet import Fernet",
+            "cipher_suite = Fernet(encryption_key)",
+            "",
+            "ssh -i ~/.ssh/id_rsa admin@192.168.1.100",
+            "sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT",
+            "",
+            "def crack_hash(target_hash):",
+            "    for attempt in wordlist:",
+            "        if hashlib.sha256(attempt.encode()).hexdigest() == target_hash:",
+            "            return attempt",
+            "",
+            "curl -X POST https://api.target.com/auth \\",
+            "  -H 'Content-Type: application/json' \\",
+            "  -d '{\"username\":\"admin\",\"password\":\"p@ssw0rd\"}'",
+            "",
+            "nmap -sS -O target.com",
+            "Starting Nmap scan on 256 hosts...",
+            "Host is up (0.043s latency).",
+            "22/tcp   open  ssh",
+            "80/tcp   open  http",
+            "443/tcp  open  https",
+            "",
+            "<?php",
+            "$connection = mysqli_connect($host, $user, $pass, $db);",
+            "$query = \"SELECT password FROM admin_users\";",
+            "$result = mysqli_query($connection, $query);",
+            "?>",
+            "",
+            "class NetworkScanner:",
+            "    def __init__(self, target_range):",
+            "        self.targets = target_range",
+            "        self.open_ports = []",
+            "",
+            "#!/bin/bash",
+            "for ip in $(seq 1 254); do",
+            "    ping -c 1 192.168.1.$ip &> /dev/null",
+            "    if [ $? -eq 0 ]; then",
+            "        echo \"Host 192.168.1.$ip is alive\"",
+            "    fi",
+            "done",
+            "",
+            "const payload = btoa(maliciousScript);",
+            "document.createElement('script').src = 'data:text/javascript;base64,' + payload;",
+            "",
+            "import socket",
+            "s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)",
+            "s.connect((target_ip, 4444))",
+            "s.send(b'GET /admin HTTP/1.1\\r\\n\\r\\n')"
+        ];
+        
+        const statusMessages = [
+            { text: "INITIALIZING BACKDOOR...", class: "warning" },
+            { text: "BYPASSING FIREWALL...", class: "warning" },
+            { text: "ACCESS GRANTED", class: "success" },
+            { text: "DOWNLOADING DATABASE...", class: "warning" },
+            { text: "CRACKING PASSWORDS...", class: "warning" },
+            { text: "INJECTION SUCCESSFUL", class: "success" },
+            { text: "PRIVILEGE ESCALATION COMPLETE", class: "success" },
+            { text: "WARNING: INTRUSION DETECTED", class: "error" },
+            { text: "COVERING TRACKS...", class: "warning" },
+            { text: "OPERATION SUCCESSFUL", class: "success" }
+        ];
+        
+        function getRandomCode() {
+            return codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+        }
+        
+        function getRandomStatus() {
+            return statusMessages[Math.floor(Math.random() * statusMessages.length)];
+        }
+        
+        function addLine(content, className = "") {
+            const line = document.createElement('div');
+            line.className = `line ${className}`;
+            line.textContent = content;
+            terminal.appendChild(line);
+            lineCount++;
+            
+            // Keep terminal from getting too long
+            if (lineCount > 100) {
+                terminal.removeChild(terminal.children[3]); // Keep header
+                lineCount--;
+            }
+            
+            // Auto scroll
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+        
+        function typeCode() {
+            // Random chance for status message vs code
+            if (Math.random() < 0.15) {
+                const status = getRandomStatus();
+                addLine(`[${new Date().toLocaleTimeString()}] ${status.text}`, status.class);
+            } else {
+                addLine(getRandomCode());
+            }
+        }
+        
+        // Create matrix rain effect
+        function createMatrixRain() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()";
+            const matrixBg = document.querySelector('.matrix-bg');
+            
+            for (let i = 0; i < 50; i++) {
+                const span = document.createElement('span');
+                span.style.position = 'absolute';
+                span.style.left = Math.random() * 100 + '%';
+                span.style.top = Math.random() * 100 + '%';
+                span.style.color = '#003300';
+                span.style.fontSize = Math.random() * 10 + 8 + 'px';
+                span.textContent = chars[Math.floor(Math.random() * chars.length)];
+                matrixBg.appendChild(span);
+                
+                // Animate
+                setInterval(() => {
+                    span.textContent = chars[Math.floor(Math.random() * chars.length)];
+                    span.style.top = (parseFloat(span.style.top) + 0.5) % 100 + '%';
+                }, Math.random() * 500 + 100);
+            }
+        }
+        
+        // Listen for any key press
+        document.addEventListener('keydown', (e) => {
+            // Prevent default browser shortcuts
+            e.preventDefault();
+            
+            // Sometimes don't show anything (40% chance of no output)
+            if (Math.random() < 0.4) {
+                return;
+            }
+            
+            // Much lower chance of multiple lines (10% instead of 30%)
+            const linesCount = Math.random() < 0.1 ? Math.floor(Math.random() * 2) + 1 : 1;
+            
+            for (let i = 0; i < linesCount; i++) {
+                setTimeout(() => typeCode(), i * 150); // Slightly slower timing
+            }
+        });
+        
+        // Auto-start with some initial content
+        setTimeout(() => {
+            addLine("Connection established...", "success");
+            addLine("Loading modules...", "warning");
+            addLine("Ready for input. Press any key to start hacking!", "prompt");
+        }, 1000);
+        
+        // Initialize matrix background
+        createMatrixRain();
+        
+        // Add some automatic activity
+        setInterval(() => {
+            if (Math.random() < 0.1) {
+                typeCode();
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
